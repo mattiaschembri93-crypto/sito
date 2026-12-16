@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mattia Schembri · Coaching per ectomorfi e app FORGIA</title>
+<meta name="description" content="Personal trainer di bodybuilding specializzato in ectomorfi. Coaching su misura e FORGIA, l'app gratuita per scheda, dieta e progressi.">
+<meta name="theme-color" content="#07090a">
+<style>
+@font-face{font-family:Arc;src:url(archivo.woff2) format('woff2');font-stretch:62% 125%;font-weight:100 900;font-display:swap}
+:root{--bg:#07090a;--card:#101517;--line:#19d3b555;--ink:#eef5f4;--mut:#a9babc;--or:#ff7a00;--aq:#19d3b5;
+--metal:linear-gradient(180deg,#ffe0a3 0%,#ffb347 28%,#ff7a00 50%,#c24a00 56%,#ff9a3c 78%,#ffd08a 100%)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;background:
+url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),
+radial-gradient(700px 500px at 0% 0%,#19d3b522,transparent 70%),radial-gradient(800px 600px at 100% 100%,#ff7a0018,transparent 70%)}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.h{font-family:Arc,Inter,sans-serif;font-stretch:78%;font-weight:800;line-height:1;letter-spacing:-.01em}
+.m{background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #5a2200aa)}
+.kick{font:800 13px Inter,sans-serif;letter-spacing:.2em;color:var(--aq);text-transform:uppercase;text-shadow:0 0 14px #19d3b566}
+.lead{color:var(--mut);font-size:18px;max-width:620px}
+section{padding:76px 0}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:#07090acc;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #ffffff10}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Arc;font-stretch:78%;font-weight:800;font-size:20px;letter-spacing:.18em;text-decoration:none}
+.brand svg{width:34px;height:34px}
+nav .links{display:flex;gap:22px;font-size:15px;font-weight:600}
+nav .links a{text-decoration:none;color:var(--mut)}nav .links a:hover{color:var(--ink)}
+@media(max-width:760px){nav .links{display:none}}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 26px;border-radius:16px;font:800 17px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.or{background:var(--metal);color:#2a0e00;box-shadow:0 10px 30px #ff7a0055,inset 0 2px 0 #fff8;position:relative;overflow:hidden}
+.btn.or:after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#fff8,transparent);animation:shine 3.2s infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.btn.aq{background:linear-gradient(135deg,#19d3b5,#0fa58d);color:#04241f;box-shadow:0 10px 30px #19d3b540}
+.btn.gh{background:#ffffff0d;border:1px solid #ffffff24;color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btns .btn{flex:1 1 220px}
+/* hero */
+.hero{padding:120px 0 60px;position:relative}
+.hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+@media(max-width:860px){.hero .grid{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(52px,10vw,96px);margin:14px 0 18px}
+.ba{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ba figure{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 0 0 3px var(--or),0 30px 60px #000c}
+.ba img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:block}
+.ba figcaption{position:absolute;left:8px;right:8px;bottom:8px;padding:7px 6px;border-radius:12px;font:800 clamp(11px,3vw,14px) Inter;white-space:nowrap;text-align:center}
+.ba .p figcaption{background:#07090ae6;border:1px solid #ffffff24}
+.ba .d figcaption{background:var(--metal);color:#2a0e00}
+.stats{display:flex;gap:26px;margin-top:30px;flex-wrap:wrap}
+.stats div b{display:block;font-family:Arc;font-stretch:78%;font-weight:800;font-size:40px;line-height:1}
+.stats div span{color:var(--mut);font-size:14px}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:34px}
+.card{position:relative;background:linear-gradient(135deg,#12181a,#0c1012);border:1px solid var(--line);border-radius:22px;padding:24px 24px 24px 30px;box-shadow:0 14px 30px #0008,0 0 24px #19d3b512}
+.card:before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:6px;border-radius:0 6px 6px 0;background:var(--metal)}
+.card b{display:block;font-family:Arc;font-stretch:78%;font-weight:800;font-size:25px;line-height:1.1;margin-bottom:6px}
+.card span{color:var(--mut);font-size:16px}
+.card .num{font-family:Arc;font-stretch:78%;font-weight:800;font-size:44px;line-height:1;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent;display:block;margin-bottom:8px}
+h2.h{font-size:clamp(40px,7vw,68px);margin:12px 0 16px}
+/* chart */
+.chart{margin-top:34px;background:linear-gradient(160deg,#12181a,#0a0d0e);border:1px solid #ff7a0055;border-radius:24px;padding:16px}
+.chart svg{width:100%;height:auto;display:block}
+#ln{stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 2.2s cubic-bezier(.3,.7,.2,1)}
+.chart.on #ln{stroke-dashoffset:0}
+.chart .dot{opacity:0;transform:scale(.3);transform-box:fill-box;transform-origin:center;transition:all .5s cubic-bezier(.3,1.6,.5,1)}
+.chart.on .dot{opacity:1;transform:none}.chart.on .d2{transition-delay:1s}.chart.on .d3{transition-delay:2s}
+/* about */
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+.avatar{border-radius:28px;overflow:hidden;box-shadow:0 0 0 3px var(--aq),0 30px 60px #000c;aspect-ratio:4/5;max-width:420px}
+.avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.chip{padding:10px 16px;border-radius:14px;font:800 15px Inter;background:var(--metal);color:#2a0e00;box-shadow:0 6px 16px #ff7a0033}
+.ck{display:flex;gap:14px;margin:14px 0;color:var(--mut)}
+.ck i{flex:0 0 30px;height:30px;border-radius:50%;background:var(--metal);color:#2a0e00;font:900 17px/30px Inter;font-style:normal;text-align:center}
+.ck b{color:var(--ink)}
+/* app */
+.phones{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 26px;margin-top:30px;-webkit-overflow-scrolling:touch}
+.ph{flex:0 0 250px;scroll-snap-align:center}
+.ph .fr{border-radius:38px;background:#05090a;padding:10px;box-shadow:0 0 0 2px #ff7a0066,0 24px 50px #000c,0 0 60px #ff7a0022}
+.ph img{width:100%;display:block;border-radius:30px}
+.ph b{display:block;font-family:Arc;font-stretch:78%;font-weight:800;font-size:22px;margin:16px 0 4px}
+.ph span{color:var(--mut);font-size:15px}
+/* faq */
+details{background:linear-gradient(135deg,#12181a,#0c1012);border:1px solid var(--line);border-radius:18px;margin:10px 0;overflow:hidden}
+summary{cursor:pointer;list-style:none;padding:20px 54px 20px 22px;font-family:Arc;font-stretch:78%;font-weight:800;font-size:22px;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';position:absolute;right:22px;top:50%;transform:translateY(-50%);font:700 28px Inter;color:var(--or)}
+details[open] summary:after{content:'−'}
+details p{padding:0 22px 20px;color:var(--mut)}
+/* cta */
+.cta{text-align:center;border-radius:30px;padding:54px 24px;background:radial-gradient(600px 300px at 50% 0%,#ff7a0033,transparent 70%),linear-gradient(135deg,#12181a,#0a0d0e);border:1px solid #ff7a0055}
+.cta .btns{justify-content:center;max-width:720px;margin-left:auto;margin-right:auto}
+footer{padding:40px 0 60px;color:var(--mut);font-size:14px;text-align:center}
+footer a{color:var(--ink)}
+/* reveal */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.btn.or:after{animation:none}#ln{transition:none}}
+/* sparks */
+#bgo{position:fixed;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);pointer-events:none;z-index:-1;filter:blur(2.5px)}
+
+#sp{position:fixed;inset:0;pointer-events:none;z-index:-1}
+.try{display:grid;gap:26px;align-items:center;margin-top:30px}
+@media(min-width:860px){.try{grid-template-columns:1fr auto}}
+.dev{width:min(320px,86vw);aspect-ratio:320/680;margin:0 auto;border-radius:44px;padding:12px;background:#05090a;border:2px solid #ff7a00;box-shadow:0 0 0 6px #12272a,0 30px 80px rgba(25,211,181,.25);position:relative}
+.dev .scr{width:100%;height:100%;border-radius:32px;overflow:hidden;background:#0d1f22;position:relative}
+.dev iframe{position:absolute;left:0;top:0;width:390px;height:calc(100% / var(--k,1));border:0;background:#0d1f22;display:block;transform:scale(var(--k,1));transform-origin:0 0}
+.dev .tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#19d3b5;color:#0d1f22;font:800 12px Inter,sans-serif;letter-spacing:.08em;padding:6px 12px;border-radius:99px;white-space:nowrap}
+.steps{display:grid;gap:10px}
+
+/* intro forgia (scroll) */
+.forge{height:380vh;position:relative;padding:0}
+.forge .st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+.forge canvas{position:absolute;inset:0;width:100%;height:100%}
+.forge canvas#fc{-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 50%,rgba(0,0,0,.6) 72%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 50%,rgba(0,0,0,.6) 72%,transparent 100%)}
+.forge+.hero{position:relative;z-index:3;margin-top:-34vh}
+.forge .lg{position:relative;z-index:2;text-align:center;opacity:0;transform:scale(.9);transition:none;padding:0 24px}
+.forge .lg svg{width:120px;height:120px;filter:drop-shadow(0 0 30px #ff7a0088)}
+.forge .lg b{display:block;font:800 clamp(52px,14vw,110px)/1 Arc,sans-serif;font-stretch:80%;letter-spacing:.06em;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:8px}
+.forge .lg span{display:block;color:var(--mut);font-weight:600;margin-top:10px}
+.forge .hint{position:absolute;bottom:28px;left:0;right:0;text-align:center;z-index:2;color:#ffffffaa;font:700 12px Inter;letter-spacing:.2em}
+.forge .hint i{display:block;margin:8px auto 0;width:2px;height:26px;background:linear-gradient(#ff7a00,transparent);animation:dn 1.4s infinite}
+@keyframes dn{0%{transform:translateY(-6px);opacity:0}50%{opacity:1}100%{transform:translateY(8px);opacity:0}}
+/* prima -> dopo */
+.morph{height:220vh;position:relative;margin-top:40px}
+.morph .st{position:sticky;top:70px;display:grid;justify-items:center;gap:14px}
+.mf{position:relative;width:min(420px,88vw);aspect-ratio:900/1125;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px #0008}
+.mf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mf .dp{clip-path:inset(calc(100% - var(--p,0)*100%) 0 0 0)}
+.mf .seam{position:absolute;left:0;right:0;height:4px;top:calc(100% - var(--p,0)*100%);background:linear-gradient(90deg,transparent,#ffb347,#ff7a00,#ffb347,transparent);box-shadow:0 0 24px 6px #ff7a0099;transform:translateY(-2px)}
+.mlab{display:flex;gap:12px;font:800 15px Inter;letter-spacing:.12em}
+.mlab .a{color:var(--mut)} .mlab .b{color:var(--aq);opacity:calc(var(--p,0)*1.2)}
+.mkg{font:800 46px/1 Arc;font-stretch:80%}
+@media(prefers-reduced-motion:reduce){.forge{height:auto}.forge .st{position:relative}.forge .lg{opacity:1;transform:none}.morph{height:auto}.morph .st{position:relative}.mf .dp{clip-path:none}}
+
+.forge .lg b{display:flex;justify-content:center;gap:.02em;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#ffb347}
+.forge .lg b i{font-style:normal;display:inline-block;opacity:0;transform:translateY(-.5em) scale(1.6);color:#ffb347;-webkit-text-fill-color:#ffb347;text-shadow:0 0 28px #ff7a00,0 0 60px #ff7a0099;transition:opacity .25s,transform .35s cubic-bezier(.2,1.6,.4,1),color 1.2s,text-shadow 1.4s}
+.forge .lg b i.on{opacity:1;transform:none}
+.forge .lg b i.cool{-webkit-text-fill-color:transparent;background:var(--metal);-webkit-background-clip:text;background-clip:text;text-shadow:0 0 18px #ff7a0055}
+.forge .lg svg,.forge .lg span{opacity:0;transition:opacity .6s}
+.forge .lg.done svg,.forge .lg.done span{opacity:1}
+#fsp{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.snd{position:absolute;top:78px;right:16px;z-index:4;background:#0d1f22cc;border:1px solid #19d3b566;color:var(--ink);font:700 13px Inter,sans-serif;padding:9px 14px;border-radius:99px;display:flex;gap:6px;align-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.snd.on{border-color:#ff7a00;color:#ffb347}
+.fold .more{display:none}
+.fold.open .more{display:inline}
+.fold .tg{display:block;margin-top:8px;background:none;border:0;color:var(--aq);font:700 14px Inter,sans-serif;padding:4px 0;cursor:pointer}
+
+/* bottone "forgiato" */
+.btn.or{border-radius:6px 22px 6px 22px;isolation:isolate;letter-spacing:.01em;text-transform:none}
+.btn.or:before{content:'';position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--a,0deg),#ff7a00,#ffd08a,#ff3d00,#ff7a00,#ffd08a,#ff7a00);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:rot 3s linear infinite;z-index:2;pointer-events:none}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes rot{to{--a:360deg}}
+.btn.or .ar{display:inline-block;transition:transform .25s}
+.btn.or:hover .ar{transform:translateX(4px)}
+.btn.or.hit{animation:hit .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes hit{0%{transform:scale(1)}18%{transform:scale(1.06,.86);filter:brightness(1.8)}45%{transform:scale(.96,1.04)}100%{transform:none;filter:none}}
+.spk{position:fixed;width:4px;height:9px;border-radius:2px;background:#ffd08a;box-shadow:0 0 8px #ff7a00;pointer-events:none;z-index:999}
+.ring{position:fixed;border:2px solid #ffb347;border-radius:50%;pointer-events:none;z-index:998;box-shadow:0 0 18px #ff7a00}
+@media(prefers-reduced-motion:reduce){.btn.or:before{animation:none}}
+
+/* galleria percorso */
+.gal{margin:30px -20px 0;position:relative}
+.gtr{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:70px 10vw 90px;margin:-60px 0 -72px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gtr::-webkit-scrollbar{display:none}
+.gsl{flex:0 0 min(78vw,340px);scroll-snap-align:center;position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);transform:scale(.88);opacity:.55;transition:transform .35s,opacity .35s,border-color .35s;aspect-ratio:900/1125;background:#111}
+.gsl.cur{transform:none;opacity:1;border-color:#ff7a00aa;box-shadow:0 20px 60px #0009,0 0 0 1px #ff7a0055}
+.gsl img{width:100%;height:100%;object-fit:cover;display:block}
+.gsl figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,#000c);font:800 15px Inter,sans-serif;display:flex;justify-content:space-between;align-items:end;gap:8px}
+.gsl figcaption em{font-style:normal;font-size:12px;letter-spacing:.12em;padding:5px 9px;border-radius:99px;background:#ffffff1f}
+.gsl.nov figcaption em{background:#19d3b5;color:#04241f}
+.vcap{text-align:center;margin:22px 0 0;font:800 24px/1.25 Arc,sans-serif;font-stretch:85%;color:var(--mut)}
+.vcap b{color:var(--ink)}
+#percorso{padding-bottom:16px}#coaching{padding-top:24px}
+.viso{display:flex;gap:12px;justify-content:center;margin-top:22px}
+.viso figure{margin:0;position:relative;width:min(42vw,200px);aspect-ratio:1;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 14px 40px #0008}
+.viso figure.nov{border:2px solid #19d3b5;box-shadow:0 14px 40px #0008,0 0 18px #19d3b555}
+.viso img{width:100%;height:100%;object-fit:cover;display:block}
+.viso em{position:absolute;left:8px;bottom:8px;font:800 10px Inter,sans-serif;font-style:normal;letter-spacing:.12em;padding:4px 8px;border-radius:99px;background:#000a;color:#fff}
+.viso figure:not(.nov){border:2px solid #ff7a00;box-shadow:0 14px 40px #0008,0 0 18px #ff7a0055}
+.viso .nov em{background:#19d3b5!important;color:#04241f!important}
+.gdots{position:relative;display:flex;justify-content:center;gap:7px;margin-top:4px}
+.gdots i{width:7px;height:7px;border-radius:9px;background:#ffffff33;transition:all .3s}
+.gdots i.on{width:22px;background:#ff7a00}
+.ghint{text-align:center;color:var(--mut);font:700 12px Inter;letter-spacing:.18em;margin-top:10px}
+.gsl.pair{flex-basis:min(90vw,460px);aspect-ratio:1.2/1;display:flex;background:#000}
+.ph2{position:relative;flex:1;overflow:hidden}
+.ph2+.ph2{border-left:2px solid #ff7a00}
+.ph2 img{width:100%;height:100%;object-fit:cover}
+.ph2 em{position:absolute;top:10px;left:10px;font:800 11px Inter,sans-serif;font-style:normal;letter-spacing:.12em;padding:5px 9px;border-radius:99px;background:#000a;color:#fff}
+.ph2.nov em{background:#19d3b5;color:#04241f}
+.gsl.pair figcaption{padding-top:34px}
+.gsl.pair figcaption em{background:#ff7a00;color:#2a0e00;white-space:nowrap;font-size:11px}
+.gsl.pair figcaption{font-size:14px}
+.fold .more .pp{display:block;margin-top:12px}
+.fold.open .more{display:block}
+.card strong.k{color:var(--aq);font-weight:800}
+.card strong.q{display:block;color:#fff;font-size:1.08em;font-weight:800;margin-bottom:2px}
+.card .ul{background:linear-gradient(transparent 62%,#ff7a0066 62%,#ff7a0066 92%,transparent 92%);color:#fff;padding:0 2px}
+
+.nr{display:flex;align-items:center;gap:10px}
+.nwa{display:flex;align-items:center;gap:6px;text-decoration:none;color:#04241f;background:#19d3b5;font:800 13px Inter,sans-serif;padding:8px 12px;border-radius:99px}
+.nwa svg{width:17px;height:17px}
+.hb{width:42px;height:42px;border-radius:12px;border:1px solid #ffffff22;background:#ffffff0d;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+.hb i{display:block;width:20px;height:2px;border-radius:2px;background:var(--ink);transition:transform .3s,opacity .3s}
+.hb.on i:nth-child(1){transform:translateY(7px) rotate(45deg)}.hb.on i:nth-child(2){opacity:0}.hb.on i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mnu{position:fixed;inset:62px 0 0 0;z-index:49;background:#07090af2;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .3s;overflow:auto}
+.mnu.on{opacity:1;pointer-events:auto}
+.mnl{display:flex;flex-direction:column;padding:18px 24px 40px;max-width:520px;margin:0 auto}
+.mnl a:not(.btn){font:800 26px/1.2 Arc,sans-serif;font-stretch:85%;color:var(--ink);text-decoration:none;padding:14px 0;border-bottom:1px solid #ffffff12;transform:translateX(20px);opacity:0;transition:transform .4s,opacity .4s,color .2s}
+.mnu.on .mnl a{transform:none;opacity:1}
+.mnl a:not(.btn):active,.mnl a:not(.btn):hover{color:#ff9a2a}
+.mnl .btn{margin-top:24px}
+.su{position:fixed;right:16px;bottom:20px;z-index:40;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font:800 22px Inter,sans-serif;color:#2a0e00;background:linear-gradient(#ffb347,#ff7a00);box-shadow:0 8px 24px #0009,0 0 18px #ff7a0066;opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .3s,transform .3s}
+.su.on{opacity:1;transform:none;pointer-events:auto}
+section,header{scroll-margin-top:62px}
+html{scroll-behavior:smooth}
+</style>
+</head>
+<body>
+<canvas id="bgo" aria-hidden="true"></canvas><canvas id="sp" aria-hidden="true"></canvas>
+<nav><div class="wrap">
+<a class="brand" href="#top" aria-label="FORGIA, torna su"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,5 89,27.5 89,72.5 50,95 11,72.5 11,27.5" fill="#12272a" stroke="#19d3b5" stroke-width="4" stroke-linejoin="round"/><path d="M31 25 H72 L67 36.5 H44 V77 L31 70.5 Z" fill="#eef5f4"/><rect x="44" y="47" width="31" height="6" rx="2" fill="#eef5f4"/><rect x="58" y="39" width="7" height="22" rx="2" fill="#19d3b5"/><rect x="66.5" y="42.5" width="5" height="15" rx="1.6" fill="#19d3b5"/><path d="M75 15 l1.7 4.3 4.3 1.7 -4.3 1.7 -1.7 4.3 -1.7 -4.3 -4.3 -1.7 4.3 -1.7z" fill="#ff9a2a"/></svg>FORGIA</a>
+<div class="links"><a href="#percorso">Il mio percorso</a><a href="#coaching">Coaching</a><a href="#app">L'app</a><a href="#prova">Provala</a><a href="#domande">Domande</a></div>
+<div class="nr"><a class="nwa" href="https://wa.me/393500532010?text=COACH" target="_blank" rel="noopener" aria-label="Scrivimi su WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg>WhatsApp</a><button class="hb" id="hb" aria-label="Apri il menu" aria-expanded="false"><i></i><i></i><i></i></button></div>
+</div></nav>
+<div class="mnu" id="mnu" aria-hidden="true"><div class="mnl">
+<a href="#top">Home</a><a href="#percorso">Come ho cambiato il fisico</a><a href="#coaching">Chi sono</a><a href="#come">Come si parte</a><a href="#app">L'app FORGIA</a><a href="#prova">Prova l'app</a><a href="#domande">Domande</a><a href="#contatti">Contatti</a>
+<a class="btn or" href="https://wa.me/393500532010?text=COACH" target="_blank" rel="noopener">Scrivimi su WhatsApp <span class="ar" aria-hidden="true">→</span></a>
+</div></div>
+<a class="su" id="su" href="#forgia" aria-label="Torna su">↑</a>
+
+<section class="forge" id="forgia" aria-label="Apertura"><div class="st">
+<canvas id="fc" width="540" height="960" aria-hidden="true"></canvas>
+<div class="lg" id="flg"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,5 89,27.5 89,72.5 50,95 11,72.5 11,27.5" fill="#12272a" stroke="#19d3b5" stroke-width="4" stroke-linejoin="round"/><path d="M31 25 H72 L67 36.5 H44 V77 L31 70.5 Z" fill="#eef5f4"/><rect x="44" y="47" width="31" height="6" rx="2" fill="#eef5f4"/><rect x="58" y="39" width="7" height="22" rx="2" fill="#19d3b5"/><rect x="66.5" y="42.5" width="5" height="15" rx="1.6" fill="#19d3b5"/><path d="M75 15 l1.7 4.3 4.3 1.7 -4.3 1.7 -1.7 4.3 -1.7 -4.3 -4.3 -1.7 4.3 -1.7z" fill="#ff9a2a"/></svg><b aria-label="FORGIA"><i>F</i><i>O</i><i>R</i><i>G</i><i>I</i><i>A</i></b><span>Il corpo si forgia, non si compra.</span></div>
+<canvas id="fsp" aria-hidden="true"></canvas><button class="snd" id="snd" type="button" aria-pressed="false">🔇 Attiva il suono</button><div class="hint" id="fh">SCORRI<i></i></div>
+</div></section>
+<header class="hero" id="top"><div class="wrap grid">
+<div class="rv">
+<div class="kick">Mattia Schembri · Personal trainer</div>
+<h1 class="h">Mangi tanto<br>e non prendi<br><span class="m">un chilo?</span><br>Ti seguo io.</h1>
+<p class="lead">Coaching di bodybuilding per ectomorfi: scheda e dieta su misura, e FORGIA, l'app gratuita dove segni allenamenti, pasti e progressi.</p>
+<div class="btns">
+<a class="btn or" href="https://wa.me/393500532010?text=COACH" target="_blank" rel="noopener">Consulenza gratuita <span class="ar" aria-hidden="true">→</span></a>
+<a class="btn aq" href="https://schembri-personaltrainer.github.io" target="_blank" rel="noopener">Scarica l'app gratis</a>
+</div>
+</div>
+<div class="ba rv">
+<figure class="p"><img src="img/prima.webp" alt="Mattia a marzo, 81 kg: fisico secco con pancia" width="900" height="1125"><figcaption>MARZO · 81 KG</figcaption></figure>
+<figure class="d"><img src="img/dopo.webp" alt="Mattia a novembre, 81 kg: fisico muscoloso" width="900" height="1125"><figcaption>NOVEMBRE · 81 KG</figcaption></figure>
+</div>
+</div></header>
+
+<section id="percorso"><div class="wrap">
+<div class="rv"><div class="kick">Stesso peso, altro corpo</div>
+<h2 class="h">Il mio <span class="m">percorso</span></h2>
+<p class="lead">Prima ho tolto il grasso, poi ho ricostruito il muscolo. La bilancia segna sempre 81 kg: il corpo no.</p></div>
+<div class="morph" id="morph"><div class="st">
+<div class="mlab"><span class="a">MARZO</span><span>→</span><span class="b">NOVEMBRE</span></div>
+<div class="mf"><img src="img/prima.webp" alt="Mattia a marzo, 81 kg"><img class="dp" src="img/dopo.webp" alt="Mattia a novembre, 81 kg"><i class="seam"></i></div>
+<div class="mkg">81 KG <span style="color:var(--mut);font-size:.5em">→</span> 81 KG</div>
+<p class="lead" style="text-align:center;max-width:420px">Stessa bilancia, altro corpo. Scorri e guarda cosa cambia.</p>
+</div></div>
+<div class="gal rv" id="gal"><div class="gtr" id="gtr"><figure class="gsl pair"><div class="ph2 "><img src="img/p-mar-fronte.webp" alt="Mattia a marzo, doppio bicipite frontale" loading="lazy"><em>MARZO</em></div><div class="ph2 nov"><img src="img/p-nov-fronte.webp" alt="Mattia a novembre, doppio bicipite frontale" loading="lazy"><em>NOVEMBRE</em></div><figcaption><span>Doppio bicipite frontale</span><em>81 KG → 81 KG</em></figcaption></figure><figure class="gsl pair"><div class="ph2 "><img src="img/p-mar-schiena.webp" alt="Mattia a marzo, doppio bicipite di schiena" loading="lazy"><em>MARZO</em></div><div class="ph2 nov"><img src="img/p-nov-schiena.webp" alt="Mattia a novembre, doppio bicipite di schiena" loading="lazy"><em>NOVEMBRE</em></div><figcaption><span>Doppio bicipite di schiena</span><em>81 KG → 81 KG</em></figcaption></figure></div><div class="gdots" id="gdots"><i></i><i></i></div><div class="ghint">SCORRI CON IL DITO →</div></div>
+<div class="chart rv" id="chart"><svg viewBox="0 0 1000 560" role="img" aria-label="Grafico del peso: 81 kg a marzo, 75 kg a luglio, 81 kg a novembre">
+<line x1="60" y1="470" x2="940" y2="470" stroke="#2a3a3d" stroke-width="3"/>
+<polyline id="ln" points="150,150 500,400 850,150" fill="none" stroke="#19d3b5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>
+<g class="dot"><circle cx="150" cy="150" r="20" fill="#eef5f4"/><text x="150" y="98" fill="#eef5f4" font-family="Arc" font-weight="800" font-size="60" text-anchor="middle" style="font-stretch:78%">81 kg</text></g>
+<g class="dot d2"><circle cx="500" cy="400" r="20" fill="#ff7a00"/><text x="500" y="352" fill="#ff7a00" font-family="Arc" font-weight="800" font-size="60" text-anchor="middle" style="font-stretch:78%">75 kg</text><text x="270" y="400" fill="#ff7a00" font-family="Inter" font-weight="800" font-size="28" text-anchor="middle">−6 kg di grasso</text></g>
+<g class="dot d3"><circle cx="850" cy="150" r="20" fill="#19d3b5"/><text x="850" y="98" fill="#19d3b5" font-family="Arc" font-weight="800" font-size="60" text-anchor="middle" style="font-stretch:78%">81 kg</text><text x="740" y="400" fill="#19d3b5" font-family="Inter" font-weight="800" font-size="28" text-anchor="middle">+6 kg ricostruiti</text></g>
+<text x="150" y="520" fill="#93a5a7" font-family="Inter" font-weight="700" font-size="26" text-anchor="middle">MARZO</text>
+<text x="500" y="520" fill="#93a5a7" font-family="Inter" font-weight="700" font-size="26" text-anchor="middle">LUGLIO</text>
+<text x="850" y="520" fill="#93a5a7" font-family="Inter" font-weight="700" font-size="26" text-anchor="middle">NOVEMBRE</text>
+</svg></div>
+<h3 class="h rv" style="font-size:38px;margin-top:56px">Come ho tolto <span class="m">6 kg di grasso</span></h3>
+<p class="lead rv" style="margin-top:10px">Da marzo a luglio, per 3 mesi:</p>
+<div class="cards">
+<div class="card rv fold"><span class="num">1</span><b>Via l'alcol del weekend</b><span>Non per moralismo: 4 o 5 birre in una serata sono <strong class="k">circa 600–750 calorie</strong> che non nutrono il muscolo, e il giorno dopo <span class="ul">dormi peggio e ti alleni peggio</span>.<span class="more"><span class="pp">Per tanti ragazzi le serate del weekend sono la cosa che pesa di più.</span><span class="pp">Esempio di una serata: <strong class="k">2 spritz</strong> (circa 150 calorie l'uno) e <strong class="k">2 gin tonic</strong> (circa 170 l'uno) fanno <strong class="k">circa 640 calorie</strong>, quasi un pasto intero, senza proteine.</span><span class="pp"><span class="ul">Uscire si può, ma con la testa</span>: decidi prima quanti drink, alterna con l'acqua e quel giorno segni tutto nell'app.</span><span class="pp">Nel coaching le serate <strong class="k">le gestiamo insieme, non le vietiamo</strong>.</span></span></span><button class="tg" type="button" aria-expanded="false">Leggi tutto ▾</button></div>
+<div class="card rv fold"><span class="num">2</span><b>Via il cibo spazzatura</b><span>Fritti, dolci e bibite danno tante calorie e <strong class="k">quasi zero proteine</strong>: <span class="ul">riempiono la giornata senza dare al muscolo quello che gli serve</span>.<span class="more"><span class="pp">Una lattina di cola sono <strong class="k">circa 140 calorie di solo zucchero</strong>.</span><span class="pp">E tu la mattina cosa fai? <span class="ul">Cornetto e caffè, o solo il caffè?</span> Io ero come te.</span><span class="pp">Oggi la mia colazione è: <strong class="k">banana da 120 g, yogurt da 150 g, 30 g di miele</strong> e a volte pane integrale.</span><span class="pp">Carboidrati per avere energia e proteine per il muscolo: se poi alle 11 vai in palestra, <span class="ul">ti alleni con la benzina nel serbatoio</span>.</span><span class="pp"><strong class="q">Ti chiedi perché non ingrossi?</strong> <span class="ul">Spesso la risposta è nel piatto, non nella scheda</span>: senza l'alimentazione giusta la palestra da sola non basta.</span><span class="pp">Il cibo spazzatura non è vietato per sempre: <strong class="k">quanto spazio dargli lo decidiamo in base al tuo obiettivo</strong>.</span></span></span><button class="tg" type="button" aria-expanded="false">Leggi tutto ▾</button></div>
+<div class="card rv fold"><span class="num">3</span><b>Dieta precisa</b><span>Mangiavo <strong class="k">un po’ meno di quello che consumavo</strong>, con <span class="ul">tante proteine per non perdere muscolo</span> mentre scendevo.<span class="more"><span class="pp"><strong class="k">Pasti agli stessi orari, ogni giorno</strong>: così non arrivavo affamato alla sera e non sgarravo.</span></span></span><button class="tg" type="button" aria-expanded="false">Leggi tutto ▾</button></div>
+<div class="card rv fold"><span class="num">4</span><b>Costanza</b><span><strong class="k">4 o 5 allenamenti a settimana</strong>, mai saltato uno.<span class="more"><span class="pp">Il risultato non arriva dall'allenamento perfetto, ma <span class="ul">da settimane tutte uguali una dopo l’altra</span>.</span></span></span><button class="tg" type="button" aria-expanded="false">Leggi tutto ▾</button></div>
+</div>
+<p class="lead rv" style="margin-top:26px">Poi, da luglio, <b style="color:var(--ink)">ho ricostruito 6 kg di muscolo.</b> Se sei secco il lavoro è al contrario: si mangia di più, non di meno. Ma le regole sono le stesse: sapere cosa mangi davvero, allenarti con una scheda che sale, essere costante.</p>
+<p class="lead rv">E non cambia solo il corpo: <b style="color:var(--ink)">cambia anche il viso</b>, con la mascella più definita e meno grasso sotto il mento.</p>
+<div class="viso rv"><figure><img src="img/viso-mar.webp" alt="Viso di Mattia a marzo" loading="lazy"><em>MARZO</em></figure><figure class="nov"><img src="img/viso-nov.webp" alt="Viso di Mattia a novembre" loading="lazy"><em>NOVEMBRE</em></figure></div>
+<p class="vcap rv">Stessa persona<br><b>Otto mesi di metodo <span class="m">FORGIA</span></b></p>
+</div></section>
+
+<section id="coaching"><div class="wrap about">
+<div class="avatar rv"><img src="img/secco.webp" alt="Mattia di profilo quando era secco" loading="lazy" width="900" height="1125"></div>
+<div class="rv">
+<div class="kick">Coaching per ectomorfi</div>
+<h2 class="h">Ero secco <span class="m">come te.</span></h2>
+<p class="lead">So cosa funziona, perché l'ho fatto su di me. Mi occupo di bodybuilding. Massa per chi è secco. Definizione per chi è grosso e vuole vedere i muscoli: togliamo il grasso e tiriamo fuori il fisico che hai sotto.</p>
+<div class="chips"><span class="chip">Specializzato in ectomorfi</span><span class="chip">PT certificato 3° livello</span><span class="chip">Master in ipertrofia</span><span class="chip">2 certificazioni in nutrizione</span></div>
+<div class="ck"><i>✓</i><div><b>Scheda e dieta su misura</b> per il tuo corpo e i tuoi orari.</div></div>
+<div class="ck"><i>✓</i><div><b>Vedo ogni serie e ogni nota</b> che scrivi nell'app: correggo subito.</div></div>
+<div class="ck"><i>✓</i><div><b>Check ogni 2 settimane</b> con foto e misure.</div></div>
+<div class="ck"><i>✓</i><div><b>Allenamento dal vivo:</b> se sei in zona vengo io da te, a casa o in palestra. Lezione singola o pacchetto da 10.</div></div>
+<div class="ck"><i>✓</i><div><b>Primi passi:</b> non sei mai entrato in palestra? Nel pacchetto ci sono 5 lezioni dal vivo con me: ti insegno ogni esercizio, poi continui con l'app. Fuori zona si aggiunge la trasferta.</div></div>
+<div class="ck"><i>✓</i><div><b>Percorsi trimestrali, semestrali e annuali:</b> scegli quanto vuoi farti seguire. Più è lungo il percorso, più risparmi.</div></div>
+<div class="btns"><a class="btn or" href="https://wa.me/393500532010?text=COACH" target="_blank" rel="noopener">Scrivimi su WhatsApp <span class="ar" aria-hidden="true">→</span></a></div>
+</div>
+</div></section>
+
+<section id="come"><div class="wrap">
+<div class="rv"><div class="kick">Come si parte</div><h2 class="h">Tre passi, <span class="m">zero sbatti.</span></h2></div>
+<div class="cards">
+<div class="card rv"><span class="num">1</span><b>Consulenza gratuita</b><span>Mi scrivi su WhatsApp, parliamo del tuo obiettivo, dei tuoi orari e di cosa mangi.</span></div>
+<div class="card rv"><span class="num">2</span><b>Scheda e dieta nell'app</b><span>Ti iscrivi a FORGIA con il mio codice coach e trovi tutto pronto.</span></div>
+<div class="card rv"><span class="num">3</span><b>Ti alleni, io controllo</b><span>Segni pesi e pasti, io seguo i progressi e aggiusto il piano.</span></div>
+</div>
+</div></section>
+
+<section id="app"><div class="wrap">
+<div class="rv"><div class="kick">FORGIA · l'app</div>
+<h2 class="h">Usala come vuoi tu. <span class="m">Gratis.</span></h2>
+<p class="lead">FORGIA è l'app che ho costruito per seguire i miei clienti: dentro ci sono la scheda, la dieta, i pesi di ogni serie e i progressi settimana per settimana. Se sei seguito da me, io vedo tutto quello che scrivi e correggo il piano. Se ti alleni da solo, la usi gratis per organizzarti. Funziona su iPhone e Android: si apre dal link e la aggiungi alla schermata Home, come un'app.</p></div>
+<div class="cards">
+<div class="card rv"><b>Ti alleni a casa?</b><span>Ogni esercizio ha le immagini delle fasi del movimento e cosa controllare, così sai se lo stai facendo bene anche senza nessuno accanto.</span></div>
+<div class="card rv"><b>Da solo in palestra?</b><span>Crea la tua scheda o scegline una pronta per il tuo livello. L'app si ricorda i pesi della volta prima, così sai sempre da dove ripartire.</span></div>
+<div class="card rv"><b>Scheda di carta del PT?</b><span>Inseriscila nell'app una volta sola e segna pesi e serie ogni allenamento: niente più fogli persi, e vedi se stai diventando più forte.</span></div>
+<div class="card rv"><b>Hai già una dieta?</b><span>Mandaci il PDF dall'app: entro poche ore la trovi divisa pasto per pasto, con le quantità e i macro già calcolati.</span></div>
+</div>
+<div class="phones rv" aria-label="Schermate dell'app">
+<div class="ph"><div class="fr"><img src="img/app-intro.webp" alt="Schermata di apertura di FORGIA" loading="lazy"></div><b>Si apre così</b><span>Ogni volta che entri, FORGIA ti accoglie con la sua presentazione: il corpo si forgia, non si compra.</span></div>
+<div class="ph"><div class="fr"><img src="img/app-home.webp" alt="Schermata Home di FORGIA" loading="lazy"></div><b>La tua giornata in una schermata</b><span>Nella Home trovi il prossimo allenamento e il check della settimana: sonno, energia e fame, un tocco per ognuno.</span></div>
+<div class="ph"><div class="fr"><img src="img/app-bilancio.webp" alt="Cerchio delle calorie del giorno" loading="lazy"></div><b>Il cerchio delle calorie</b><span>Vedi a colpo d'occhio quante calorie ti restano oggi e a che punto sei con proteine, carboidrati e grassi.</span></div>
+<div class="ph"><div class="fr"><img src="img/app-scheda.webp" alt="Schermata della scheda di allenamento" loading="lazy"></div><b>Sai quanto caricare</b><span>Ti scrive già il peso di oggi, serie per serie. Se hai chiuso tutte le ripetizioni la volta prima, ti dice di salire. Se la macchina è occupata, ti propone l'esercizio alternativo.</span></div>
+<div class="ph"><div class="fr"><img src="img/app-note.webp" alt="Schermata delle note dell'esercizio" loading="lazy"></div><b>Scrivi com'è andata</b><span>Pesante, leggero, dolore? Lo segni con un tocco sotto l'esercizio. Il coach legge tutto e corregge la scheda prima dell'allenamento dopo.</span></div>
+<div class="ph"><div class="fr"><img src="img/app-dieta.webp" alt="Schermata della dieta" loading="lazy"></div><b>Niente "che mangio oggi?"</b><span>Ogni pasto ha già quantità e macro calcolati. Se un cibo non ti va, lo cambi con un altro e l'app tiene i conti giusti.</span></div>
+<div class="ph"><div class="fr"><img src="img/app-ricalcolo.webp" alt="Schermata del ricalcolo dei pasti" loading="lazy"></div><b>Pranzo fuori? Ricalcola</b><span>Hai mangiato fuori o hai sforato? Lo segni e l'app ridistribuisce le calorie sui pasti che mancano, così la giornata torna in pari.</span></div>
+</div>
+<div class="card rv" style="margin-top:10px"><b>Un'app evolutiva</b><span>La costruiamo con voi: il ricalcolo della cena e le note per ogni esercizio sono nate da chi la usa. Scrivimi cosa aggiungere.</span></div>
+</div></section>
+
+<section id="prova"><div class="wrap">
+<div class="rv"><div class="kick">Prova l'app</div>
+<h2 class="h">Toccala. <span class="m">È quella vera.</span></h2>
+<p class="lead">Questa è FORGIA come la vede un mio cliente, con una scheda e una dieta di esempio. Tocca, scorri, apri gli esercizi: niente di quello che fai qui viene salvato.</p></div>
+<div class="try">
+<div class="steps rv">
+<div class="card"><span class="num">1</span><b>Aspetta l'apertura</b><span>Qualche secondo di presentazione, poi entri nella Home.</span></div>
+<div class="card"><span class="num">2</span><b>Tocca Workout</b><span>Trovi i giorni della scheda: apri un esercizio, guarda i pesi già scritti e il "Come si fa".</span></div>
+<div class="card"><span class="num">3</span><b>Tocca Nutrizione</b><span>Il cerchio delle calorie del giorno e i pasti già divisi.</span></div>
+<a class="btn aq" href="prova/index.html" target="_blank" rel="noopener" style="justify-self:start">Aprila a tutto schermo</a>
+</div>
+<div class="dev rv"><span class="tag">DEMO · NIENTE VIENE SALVATO</span><div class="scr" id="scr"><iframe src="prova/index.html" title="Prova dell'app FORGIA" loading="lazy"></iframe></div></div>
+</div>
+</div></section>
+
+<section id="domande"><div class="wrap">
+<div class="rv"><div class="kick">FAQ</div><h2 class="h">Domande <span class="m">che mi fate sempre</span></h2></div>
+<div class="rv">
+<details><summary>Quanto costa?</summary><p>Se ti alleni da solo, l'app è gratis. Per il coaching scrivimi su WhatsApp: ne parliamo nella consulenza gratuita.</p></details>
+<details><summary>Mi alleno da solo, fa per me?</summary><p>Sì: carica la tua scheda e il PDF della tua dieta, oppure scegli una scheda pronta.</p></details>
+<details><summary>Il mio PT mi dà la scheda di carta</summary><p>Inseriscila nell'app e segna pesi e serie ogni volta.</p></details>
+<details><summary>Ho l'iPhone, funziona?</summary><p>Sì, iPhone e Android: si apre dal link e la aggiungi alla schermata Home.</p></details>
+<details><summary>Sono alle prime armi</summary><p>Ci sono schede pronte per ogni livello, e ogni esercizio è spiegato con le immagini.</p></details>
+<details><summary>Voglio essere seguito</summary><p>Con il coaching scheda e dieta te le faccio io, e seguo i tuoi progressi nell'app.</p></details>
+</div>
+</div></section>
+
+<section id="contatti"><div class="wrap">
+<div class="cta rv">
+<h2 class="h">Tocca <span class="m">a te.</span></h2>
+<p class="lead" style="margin:0 auto">Scegli come partire.</p>
+<div class="btns">
+<a class="btn or" href="https://wa.me/393500532010?text=COACH" target="_blank" rel="noopener">Consulenza gratuita <span class="ar" aria-hidden="true">→</span></a>
+<a class="btn aq" href="https://schembri-personaltrainer.github.io" target="_blank" rel="noopener">Scarica l'app gratis</a>
+<a class="btn gh" href="https://ig.me/m/mattiaschembri" target="_blank" rel="noopener">Oppure scrivimi su Instagram</a>
+</div>
+</div>
+</div></section>
+
+<footer><div class="wrap">
+<p><b style="color:var(--ink)">Mattia Schembri</b> · Personal trainer · Sardegna</p>
+<p><a href="https://instagram.com/mattiaschembri" target="_blank" rel="noopener">@mattiaschembri</a> · <a href="tel:+393500532010">350 053 2010</a> · <a href="mailto:mattiaschembri93@gmail.com">mattiaschembri93@gmail.com</a></p>
+</div></footer>
+
+<script>
+(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv,#chart').forEach(el=>io.observe(el));
+const c=document.getElementById('sp'),x=c.getContext('2d');let W,H,P=[];
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight;P=Array.from({length:Math.min(40,Math.round(W/30))},()=>({x:Math.random()*W,y:Math.random()*H,v:.3+Math.random()*.8,r:1+Math.random()*2,p:Math.random()*6}))}
+rs();addEventListener('resize',rs);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+(function f(t){x.clearRect(0,0,W,H);P.forEach(s=>{s.y-=s.v;if(s.y<-10){s.y=H+10;s.x=Math.random()*W}const a=.35+.35*Math.sin(t/500+s.p);x.beginPath();x.arc(s.x+Math.sin(t/900+s.p)*12,s.y,s.r,0,7);x.fillStyle=`rgba(255,154,60,${a})`;x.shadowColor='#ff7a00';x.shadowBlur=8;x.fill()});requestAnimationFrame(f)})(0);
+})();
+
+(()=>{const c=document.getElementById('bgo'),x=c.getContext('2d');if(matchMedia('(prefers-reduced-motion: reduce)').matches){c.remove();return}
+const WORDS=['NON MOLLARE','UN\'ALTRA RIPETIZIONE','NESSUNA SCUSA','PIÙ FORTE DI IERI','SPINGI','IL DOLORE PASSA','FATICA','COSTANZA','DISCIPLINA','+2,5 KG','OGGI SI SPINGE'];
+const K=['db','plate','kb','bar','word','word','db','plate'];let W,H,O=[],d=1;
+function rs(){d=Math.min(1.5,devicePixelRatio||1);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+const n=Math.max(12,Math.min(22,Math.round(W*H/26000)));O=Array.from({length:n},(_,i)=>mk(i,true))}
+function mk(i,init){const k=K[i%K.length];return{k,w:WORDS[Math.floor(Math.random()*WORDS.length)],x:Math.random()*W,y:init?Math.random()*H:H+80,s:.6+Math.random()*.9,v:.12+Math.random()*.25,r:Math.random()*6,vr:(Math.random()-.5)*.004,z:.2+Math.random()*.6,c:Math.random()<.35?'255,122,0':'25,211,181'}}
+function db(s){x.fillRect(-26*s,-3*s,52*s,6*s);x.fillRect(-30*s,-12*s,8*s,24*s);x.fillRect(22*s,-12*s,8*s,24*s);x.fillRect(-38*s,-9*s,7*s,18*s);x.fillRect(31*s,-9*s,7*s,18*s)}
+function plate(s){x.beginPath();x.arc(0,0,26*s,0,7);x.arc(0,0,7*s,0,7,true);x.fill('evenodd');x.beginPath();x.arc(0,0,18*s,0,7);x.lineWidth=2*s;x.stroke()}
+function kb(s){x.beginPath();x.arc(0,8*s,20*s,0,7);x.fill();x.lineWidth=6*s;x.beginPath();x.arc(0,-12*s,12*s,Math.PI*1.05,Math.PI*1.95);x.stroke()}
+function bar(s){x.fillRect(-70*s,-2*s,140*s,4*s);x.fillRect(-62*s,-16*s,8*s,32*s);x.fillRect(54*s,-16*s,8*s,32*s);x.fillRect(-52*s,-12*s,6*s,24*s);x.fillRect(46*s,-12*s,6*s,24*s)}
+let lt=0,sy=scrollY;
+function f(t){requestAnimationFrame(f);if(t-lt<33)return;lt=t;const dy=scrollY-sy;sy=scrollY;x.clearRect(0,0,W,H);
+for(let i=0;i<O.length;i++){const o=O[i];o.y-=o.v+dy*o.z*.25;o.r+=o.vr;if(o.y<-120){O[i]=mk(i,false);continue}if(o.y>H+140)o.y=-100;
+const a=.12+o.z*.18;x.save();x.translate(o.x,o.y);x.rotate(o.r);x.fillStyle=`rgba(${o.c},${a})`;x.strokeStyle=`rgba(${o.c},${a})`;
+if(o.k=='db')db(o.s);else if(o.k=='plate')plate(o.s);else if(o.k=='kb')kb(o.s);else if(o.k=='bar')bar(o.s*.8);else{x.rotate(-o.r*.85);x.font=`800 ${Math.round(26+o.s*22)}px Arc,Inter,sans-serif`;x.textAlign='center';x.fillText(o.w,0,0)}
+x.restore()}}
+rs();addEventListener('resize',rs);requestAnimationFrame(f);
+document.addEventListener('visibilitychange',()=>{sy=scrollY});
+})();
+
+window.FRAMES=61;
+(function(){
+const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fs=document.getElementById('forgia'),cv=document.getElementById('fc'),cx=cv.getContext('2d'),lg=document.getElementById('flg'),fh=document.getElementById('fh');
+const SEQ=[];for(let f=1;f<=21;f++)SEQ.push(f);const HIT=[6];for(let r=0;r<4;r++){for(let f=22;f<=45;f++){if(f==31)HIT.push(SEQ.length);SEQ.push(f)}}
+const N=window.FRAMES||0,imgs=[];let last=-1;
+for(let i=0;i<N;i++){const im=new Image();im.src='forgia/f'+String(i+1).padStart(3,'0')+'.jpg';imgs.push(im);if(i==0)im.onload=()=>draw(0)}
+function fit(){const d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(cv.clientWidth*d);cv.height=Math.round(cv.clientHeight*d);last=-1}
+fit();addEventListener('resize',fit);
+function draw(i){const im=imgs[i];if(!im||!im.complete)return;const W=cv.width,H=cv.height,r=Math.max(W/im.width,H/im.height),w=im.width*r,h=im.height*r;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h)}
+
+const L=[...lg.querySelectorAll('b i')],sp=document.getElementById('fsp'),sx=sp.getContext('2d');let parts=[],anim=false;
+function burst(el){const r=el.getBoundingClientRect(),R=sp.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);sp.width=sp.clientWidth*d;sp.height=sp.clientHeight*d;const x=(r.left+r.width/2-R.left)*d,y=(r.top+r.height*0.6-R.top)*d;for(let k=0;k<26;k++){const a=Math.random()*Math.PI*2,v=(2+Math.random()*6)*d;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3*d,l:1,s:(1+Math.random()*2)*d})}if(!anim){anim=true;requestAnimationFrame(run)}}
+function run(){sx.clearRect(0,0,sp.width,sp.height);parts=parts.filter(o=>o.l>0);for(const o of parts){o.x+=o.vx;o.y+=o.vy;o.vy+=0.35;o.vx*=.97;o.l-=0.025;sx.globalAlpha=Math.max(0,o.l);sx.fillStyle=o.l>.5?'#ffd08a':'#ff7a00';sx.fillRect(o.x,o.y,o.s,o.s*2.2)}sx.globalAlpha=1;if(parts.length)requestAnimationFrame(run);else anim=false}
+
+let AC=null,BUFS=[],SND=false,CUR=null;const sb=document.getElementById('snd');
+sb.addEventListener('click',async()=>{SND=!SND;sb.classList.toggle('on',SND);sb.setAttribute('aria-pressed',SND);sb.textContent=SND?'🔊 Suono attivo':'🔇 Attiva il suono';
+ if(!SND&&CUR){try{CUR.stop()}catch(e){}CUR=null}
+ if(SND&&!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();BUFS=await Promise.all([0,1,2,3,4].map(async k=>{const r=await fetch('forgia/boom'+k+'.mp3');return AC.decodeAudioData(await r.arrayBuffer())}))}catch(e){}}
+ if(SND&&AC&&AC.state==='suspended')AC.resume()});
+function boom(k){if(!SND||!AC||!BUFS[k])return;if(AC.state==='suspended')AC.resume();if(CUR){try{CUR.stop()}catch(e){}}const s=AC.createBufferSource();s.buffer=BUFS[k];s.connect(AC.destination);s.start();CUR=s}
+const GRP=[0,1,2,3,4,6];let PH=0;
+function letters(h){const n=GRP[Math.min(h,5)];if(h>PH){boom(h-1)}PH=h;L.forEach((el,k)=>{const on=k<n;if(on&&!el.classList.contains('on')){el.classList.add('on');if(!red)burst(el);setTimeout(()=>el.classList.add('cool'),500)}else if(!on&&el.classList.contains('on')){el.classList.remove('on','cool')}});lg.classList.toggle('done',n>=L.length)}
+document.querySelectorAll('.fold .tg').forEach(b=>b.addEventListener('click',()=>{const c=b.closest('.fold'),o=c.classList.toggle('open');b.textContent=o?'Chiudi ▴':'Leggi tutto ▾';b.setAttribute('aria-expanded',o)}));
+const mo=document.getElementById('morph'),mf=mo.querySelector('.st');
+function tick(){
+ const vh=innerHeight;
+ let r=fs.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-vh)));
+ const pos=Math.min(1,p/0.85)*(SEQ.length-1);if(!red&&N){const i=SEQ[Math.round(pos)]-1;if(i!==last){draw(i);last=i}}
+ const n=red?6:HIT.filter(h=>pos>=h).length;lg.style.opacity=n>0?1:0;lg.style.transform='none';const q=red?1:Math.min(1,Math.max(0,(p-0.86)/0.1));cv.style.opacity=1-0.55*q;letters(n);fh.style.opacity=1-Math.min(1,p*4);
+ r=mo.getBoundingClientRect();const m=red?1:Math.min(1,Math.max(0,(-r.top+vh*0.15)/(r.height-vh*0.9)));mo.style.setProperty('--p',m.toFixed(3));
+}
+addEventListener('scroll',()=>requestAnimationFrame(tick),{passive:true});addEventListener('resize',tick);tick();
+})();
+
+document.querySelectorAll('.btn.or').forEach(b=>b.addEventListener('pointerdown',e=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');
+ const x=e.clientX,y=e.clientY;const r=document.createElement('i');r.className='ring';document.body.appendChild(r);r.animate([{left:x-4+'px',top:y-4+'px',width:'8px',height:'8px',opacity:1},{left:x-60+'px',top:y-60+'px',width:'120px',height:'120px',opacity:0}],{duration:450,easing:'ease-out'}).onfinish=()=>r.remove();
+ for(let k=0;k<18;k++){const p=document.createElement('i');p.className='spk';document.body.appendChild(p);const a=Math.random()*Math.PI*2,d=40+Math.random()*90;p.animate([{left:x+'px',top:y+'px',transform:`rotate(${a}rad)`,opacity:1},{left:x+Math.cos(a)*d+'px',top:y+Math.sin(a)*d+40+'px',transform:`rotate(${a}rad) scale(.3)`,opacity:0}],{duration:500+Math.random()*300,easing:'cubic-bezier(.2,.8,.4,1)'}).onfinish=()=>p.remove()}
+}));
+
+(()=>{const tr=document.getElementById('gtr');if(!tr)return;const sl=[...tr.children],dt=[...document.querySelectorAll('#gdots i')];
+function up(){const c=tr.scrollLeft+tr.clientWidth/2;let b=0,bd=1e9;sl.forEach((e,i)=>{const d=Math.abs(e.offsetLeft+e.offsetWidth/2-c);if(d<bd){bd=d;b=i}});sl.forEach((e,i)=>e.classList.toggle('cur',i==b));dt.forEach((e,i)=>e.classList.toggle('on',i==b))}
+tr.addEventListener('scroll',()=>requestAnimationFrame(up),{passive:true});addEventListener('resize',up);up();
+dt.forEach((d,i)=>d.addEventListener('click',()=>sl[i].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})));})();
+</script>
+<script>
+(()=>{const hb=document.getElementById('hb'),m=document.getElementById('mnu'),su=document.getElementById('su');
+const set=o=>{hb.classList.toggle('on',o);m.classList.toggle('on',o);hb.setAttribute('aria-expanded',o);m.setAttribute('aria-hidden',!o);m.querySelectorAll('.mnl a:not(.btn)').forEach((a,i)=>a.style.transitionDelay=o?(i*40)+'ms':'0ms')};
+hb.addEventListener('click',()=>set(!m.classList.contains('on')));
+m.addEventListener('click',e=>{if(e.target.closest('a')||e.target===m)set(false)});
+const f=()=>su.classList.toggle('on',scrollY>innerHeight*1.5);addEventListener('scroll',f,{passive:true});f();})();
+(()=>{const c=document.getElementById('scr');if(!c)return;const f=()=>c.style.setProperty('--k',c.clientWidth/390);f();addEventListener('resize',f);new ResizeObserver(f).observe(c)})();
+</script>
+</body>
+</html>
