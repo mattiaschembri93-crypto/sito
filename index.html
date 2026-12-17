@@ -312,7 +312,7 @@ html{scroll-behavior:smooth}
 </div></section>
 
 <section id="come"><div class="wrap">
-<div class="rv"><div class="kick">Come si parte</div><h2 class="h">Tre passi, <span class="m">zero sbatti.</span></h2></div>
+<div class="rv"><div class="kick">Come si parte</div><h2 class="h">Tre passi, <span class="m">un nuovo inizio.</span></h2></div>
 <div class="cards">
 <div class="card rv"><span class="num">1</span><b>Consulenza gratuita</b><span>Mi scrivi su WhatsApp, parliamo del tuo obiettivo, dei tuoi orari e di cosa mangi.</span></div>
 <div class="card rv"><span class="num">2</span><b>Scheda e dieta nell'app</b><span>Ti iscrivi a FORGIA con il mio codice coach e trovi tutto pronto.</span></div>
@@ -422,9 +422,9 @@ window.FRAMES=61;
 (function(){
 const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const fs=document.getElementById('forgia'),cv=document.getElementById('fc'),cx=cv.getContext('2d'),lg=document.getElementById('flg'),fh=document.getElementById('fh');
-const SEQ=[];for(let f=1;f<=21;f++)SEQ.push(f);const HIT=[6];for(let r=0;r<4;r++){for(let f=22;f<=45;f++){if(f==31)HIT.push(SEQ.length);SEQ.push(f)}}
+const SEQ=[];for(let f=1;f<=21;f++)SEQ.push(f);const HIT=[6];const WIDE=innerWidth/innerHeight>1.05,HF=WIDE?30:31;for(let r=0;r<4;r++){for(let f=22;f<=45;f++){if(f==HF)HIT.push(SEQ.length);SEQ.push(f)}}
 const N=window.FRAMES||0,imgs=[];let last=-1;
-for(let i=0;i<N;i++){const im=new Image();im.src='forgia/f'+String(i+1).padStart(3,'0')+'.jpg';imgs.push(im);if(i==0)im.onload=()=>draw(0)}
+for(let i=0;i<N;i++){const im=new Image();im.src='forgia/'+(WIDE?'w':'f')+String(i+1).padStart(3,'0')+'.jpg';imgs.push(im);if(i==0)im.onload=()=>draw(0)}
 let shown=0;function fit(){const d=Math.min(2,devicePixelRatio||1),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(w==cv.width&&h==cv.height)return;cv.width=w;cv.height=h;draw(shown)}
 fit();addEventListener('resize',fit);
 function draw(i){const im=imgs[i];if(!im||!im.complete)return;shown=i;const W=cv.width,H=cv.height,r=Math.max(W/im.width,H/im.height),w=im.width*r,h=im.height*r;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h)}
