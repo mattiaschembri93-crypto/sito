@@ -422,9 +422,9 @@ const fs=document.getElementById('forgia'),cv=document.getElementById('fc'),cx=c
 const SEQ=[];for(let f=1;f<=21;f++)SEQ.push(f);const HIT=[6];for(let r=0;r<4;r++){for(let f=22;f<=45;f++){if(f==31)HIT.push(SEQ.length);SEQ.push(f)}}
 const N=window.FRAMES||0,imgs=[];let last=-1;
 for(let i=0;i<N;i++){const im=new Image();im.src='forgia/f'+String(i+1).padStart(3,'0')+'.jpg';imgs.push(im);if(i==0)im.onload=()=>draw(0)}
-function fit(){const d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(cv.clientWidth*d);cv.height=Math.round(cv.clientHeight*d);last=-1}
+let shown=0;function fit(){const d=Math.min(2,devicePixelRatio||1),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(w==cv.width&&h==cv.height)return;cv.width=w;cv.height=h;draw(shown)}
 fit();addEventListener('resize',fit);
-function draw(i){const im=imgs[i];if(!im||!im.complete)return;const W=cv.width,H=cv.height,r=Math.max(W/im.width,H/im.height),w=im.width*r,h=im.height*r;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h)}
+function draw(i){const im=imgs[i];if(!im||!im.complete)return;shown=i;const W=cv.width,H=cv.height,r=Math.max(W/im.width,H/im.height),w=im.width*r,h=im.height*r;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h)}
 
 const L=[...lg.querySelectorAll('b i')],sp=document.getElementById('fsp'),sx=sp.getContext('2d');let parts=[],anim=false;
 function burst(el){const r=el.getBoundingClientRect(),R=sp.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);sp.width=sp.clientWidth*d;sp.height=sp.clientHeight*d;const x=(r.left+r.width/2-R.left)*d,y=(r.top+r.height*0.6-R.top)*d;for(let k=0;k<26;k++){const a=Math.random()*Math.PI*2,v=(2+Math.random()*6)*d;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3*d,l:1,s:(1+Math.random()*2)*d})}if(!anim){anim=true;requestAnimationFrame(run)}}
