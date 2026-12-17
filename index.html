@@ -81,7 +81,8 @@ h2.h{font-size:clamp(40px,7vw,68px);margin:12px 0 16px}
 .ck i{flex:0 0 30px;height:30px;border-radius:50%;background:var(--metal);color:#2a0e00;font:900 17px/30px Inter;font-style:normal;text-align:center}
 .ck b{color:var(--ink)}
 /* app */
-.phones{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 26px;margin-top:30px;-webkit-overflow-scrolling:touch}
+.phones{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:70px calc(50vw - 125px) 90px;margin:-30px calc(50% - 50vw) -60px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.phones::-webkit-scrollbar{display:none}
 .ph{flex:0 0 250px;scroll-snap-align:center}
 .ph .fr{border-radius:38px;background:#05090a;padding:10px;box-shadow:0 0 0 2px #ff7a0066,0 24px 50px #000c,0 0 60px #ff7a0022}
 .ph img{width:100%;display:block;border-radius:30px}
@@ -331,8 +332,10 @@ html{scroll-behavior:smooth}
 </div>
 <div class="phones rv" aria-label="Schermate dell'app">
 <div class="ph"><div class="fr"><img src="img/app-intro.webp" alt="Schermata di apertura di FORGIA" loading="lazy"></div><b>Si apre così</b><span>Ogni volta che entri, FORGIA ti accoglie con la sua presentazione: il corpo si forgia, non si compra.</span></div>
-<div class="ph"><div class="fr"><img src="img/app-home.webp" alt="Schermata Home di FORGIA" loading="lazy"></div><b>La tua giornata in una schermata</b><span>Nella Home trovi il prossimo allenamento e il check della settimana: sonno, energia e fame, un tocco per ognuno.</span></div>
+<div class="ph"><div class="fr"><img src="img/app-home.webp" alt="Schermata Home di FORGIA" loading="lazy"></div><b>La tua giornata in una schermata</b><span>Nella Home trovi il prossimo allenamento: tocchi «Avvia allenamento» e parti. Sotto, le calorie del giorno e il tuo peso.</span></div>
 <div class="ph"><div class="fr"><img src="img/app-bilancio.webp" alt="Cerchio delle calorie del giorno" loading="lazy"></div><b>Il cerchio delle calorie</b><span>Vedi a colpo d'occhio quante calorie ti restano oggi e a che punto sei con proteine, carboidrati e grassi.</span></div>
+<div class="ph"><div class="fr"><img src="img/app-cerca.webp" alt="Ricerca di un alimento nell'app" loading="lazy"></div><b>Scrivi cosa mangi</b><span>Scrivi l'alimento, lo trovi nel database con le calorie già pronte, e lo aggiungi al pasto. C'è anche il lettore del codice a barre.</span></div>
+<div class="ph"><div class="fr"><img src="img/app-schede.webp" alt="Schede consigliate per muscolo nell'app" loading="lazy"></div><b>Ti alleni da solo?</b><span>Scegli muscolo, obiettivo e livello: l'app ti propone una scheda pronta. Oppure la costruisci tu, esercizio per esercizio, dal catalogo.</span></div>
 <div class="ph"><div class="fr"><img src="img/app-scheda.webp" alt="Schermata della scheda di allenamento" loading="lazy"></div><b>Sai quanto caricare</b><span>Ti scrive già il peso di oggi, serie per serie. Se hai chiuso tutte le ripetizioni la volta prima, ti dice di salire. Se la macchina è occupata, ti propone l'esercizio alternativo.</span></div>
 <div class="ph"><div class="fr"><img src="img/app-note.webp" alt="Schermata delle note dell'esercizio" loading="lazy"></div><b>Scrivi com'è andata</b><span>Pesante, leggero, dolore? Lo segni con un tocco sotto l'esercizio. Il coach legge tutto e corregge la scheda prima dell'allenamento dopo.</span></div>
 <div class="ph"><div class="fr"><img src="img/app-dieta.webp" alt="Schermata della dieta" loading="lazy"></div><b>Niente "che mangio oggi?"</b><span>Ogni pasto ha già quantità e macro calcolati. Se un cibo non ti va, lo cambi con un altro e l'app tiene i conti giusti.</span></div>
